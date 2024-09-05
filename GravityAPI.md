@@ -1,0 +1,1 @@
+FrozenLib allows gravity modifications through [Gravity Modification Event](https://github.com/FrozenBlock/FrozenLib/wiki/Events#gravity-api)
