@@ -1,8 +1,58 @@
 FrozenLib adds many new events fired in different situations, so that other mods do not need any mixins.
 
+# AdvancementEvent
+Package: `net.frozenblock.lib.advancement.api`
+## `INIT`
+> Invoked for each AdvancementHolder registered on the server. Allows modifications to them
+
 # Config event
 Package: `net.frozenblock.lib.config.api.registry`
 - Events for listening to the save/load of a config. Consist in two classes `ConfigSaveEvent` & `ConfigLoadEvent` and their sub-classes `Client` for specific client only event
+
+# Frozen Entry Point
+Package: `net.frozenblock.lib.entrypoint.api`
+## `FrozenClientEntrypoint.EVENT`
+> Invoked when a frozen mod is initializing the client
+## `FrozenMainEntrypoint.EVENT`
+> Invoked when a frozen mod is initializing
+
+# PlayerJoinEvent
+Package: `net.frozenblock.lib.event.api`
+- A class representing the player join event.
+## `ON_JOIN_SERVER`
+> The event that is triggered when a player joins the server.
+## `ON_PLAYER_ADDED_TO_LEVEL`
+> The event that is triggered when a player joins a world.
+
+# RegistryFreezeEvent
+Package: `net.frozenblock.lib.event.api`
+## `START_REGISTRY_FREEZE`
+> An event indicating the start of a Registry's freeze.
+The registry will not be frozen when this is invoked.
+## `END_REGISTRY_FREEZE`
+> An event indicating the end of a Registry's freeze.
+The registry will be frozen when this is invoked.
+
+# Gravity API
+Package: `net.frozenblock.lib.gravity.api`
+## `MODIFICATIONS`
+> Invoked when a gravity modification is applied through [GravityAPI]()
+
+# SurfaceRuleEvent
+Package: `net.frozenblock.lib.worldgen.surface.api`
+- Events that allows adding surface rules to dimensions.
+Defined with the frozenlib:events key in fabric.mod.json.
+Compatible with TerraBlender.
+## `MODIFY_OVERWORLD`
+> Lets you modify the Surface Rules of Overworld-based world presets.
+## `MODIFY_OVERWORLD_NO_PRELIMINARY_SURFACE`
+> Lets you modify the Surface Rules of Overworld-based world presets without checking the preliminary surface.
+## `MODIFY_NETHER`
+> Lets you modify the Surface Rules of Nether-based world presets.
+## `MODIFY_END`
+> Lets you modify the Surface Rules of End-based world presets.
+## `MODIFY_GENERIC`
+> Lets you modify the Surface Rules of custom world presets.
 
 # Registry Event
 Package: `org.quiltmc.qsl.frozenblock.core.registry.api.event`
@@ -27,25 +77,12 @@ Important Note: The passed dynamic registry manager might not contain the regist
 > This event gets triggered when a new RegistryAccess gets created, after it has been filled with the registry entries specified by data packs.
 This event can be used to register callbacks to dynamic registries, or to inspect values.
 Important Note: The passed dynamic registry manager might not contain the registry, as this event is invoked for each layer of the combined registry manager, and each layer holds different registries. Use RegistryAccess.registry to prevent crashes.
-# RegistryFreezeEvent
-Package: `net.frozenblock.lib.event.api`
-## `START_REGISTRY_FREEZE`
-> An event indicating the start of a Registry's freeze.
-The registry will not be frozen when this is invoked.
-## `END_REGISTRY_FREEZE`
-> An event indicating the end of a Registry's freeze.
-The registry will be frozen when this is invoked.
-# AdvancementEvent
-Package: `net.frozenblock.lib.advancement.api`
-## `INIT`
-> Invoked for each AdvancementHolder registered on the server. Allows modifications to them
-# PlayerJoinEvent
-Package: `net.frozenblock.lib.event.api`
-- A class representing the player join event.
-## `ON_JOIN_SERVER`
-> The event that is triggered when a player joins the server.
-## `ON_PLAYER_ADDED_TO_LEVEL`
-> The event that is triggered when a player joins a world.
+
+# ModProtocol
+Package: `org.quiltmc.qsl.frozenblock.core.registry.api.sync`
+## LOAD_MOD_PROTOCOL
+> Invoked when a mod protocol is loading
+
 # ResourceLoaderEvent
 Package: `org.quiltmc.qsl.frozenblock.resource.loader.api`
 - Events related to the resource loader.
@@ -56,21 +93,7 @@ This event should not be used to load resources.
 ## `END_DATA_PACK_RELOAD`
 > An event indicating the end of the reloading of data packs on a Minecraft server.
 This event should not be used to load resources.
-# SurfaceRuleEvent
-Package: `net.frozenblock.lib.worldgen.surface.api`
-- Events that allows adding surface rules to dimensions.
-Defined with the frozenlib:events key in fabric.mod.json.
-Compatible with TerraBlender.
-## `MODIFY_OVERWORLD`
-> Lets you modify the Surface Rules of Overworld-based world presets.
-## `MODIFY_OVERWORLD_NO_PRELIMINARY_SURFACE`
-> Lets you modify the Surface Rules of Overworld-based world presets without checking the preliminary surface.
-## `MODIFY_NETHER`
-> Lets you modify the Surface Rules of Nether-based world presets.
-## `MODIFY_END`
-> Lets you modify the Surface Rules of End-based world presets.
-## `MODIFY_GENERIC`
-> Lets you modify the Surface Rules of custom world presets.
+
 
 
 
