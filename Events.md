@@ -36,7 +36,7 @@ The registry will be frozen when this is invoked.
 # Gravity API
 Package: `net.frozenblock.lib.gravity.api`
 ## `MODIFICATIONS`
-> Invoked when a gravity modification is applied through [GravityAPI]()
+> Invoked when a gravity modification is applied through [GravityAPI](https://github.com/FrozenBlock/FrozenLib/wiki/GravityAPI)
 
 # SurfaceRuleEvent
 Package: `net.frozenblock.lib.worldgen.surface.api`
